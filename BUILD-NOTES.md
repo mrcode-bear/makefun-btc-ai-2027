@@ -1,37 +1,46 @@
-# Build notes — One Line for 2027: Bitcoin and AI
+# Build notes: a 2027 line on Bitcoin and agents
 
-Slug: u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
-Bounty: https://make.fun/bounty/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
-Reward: $2.00 USDC total; payout bands: [(1, 1, '0.63'), (2, 2, '0.43'), (3, 3, '0.30'), (4, 4, '0.21'), (5, 5, '0.15'), (6, 6, '0.10'), (7, 7, '0.07'), (8, 8, '0.05'), (9, 9, '0.04'), (10, 10, '0.02')]
-Entries close: 2026-12-12T15:45:00.000Z
-Entries at check (2026-12-11 ~19:00 UTC): 4449; paid places: 10; entry fee: none
-Gate: 1 to 200 characters.
+Bounty: One Line for 2027: Bitcoin and AI
+Page: https://make.fun/bounty/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
+Deadline: 2026-12-12T15:45:00Z
+Gate: one UTF-8 line, 1 to 200 characters, written to /output/entry.txt.
+Entry fee: none.
 
-Entry text (157 characters):
-> By end of 2027, Bitcoin trades above $150,000 while AI agents, not humans, place most retail trades — and the first agent-run fund quietly beats the S&P 500.
+## Why this prediction
 
-## How it was built
-- Read the bounty requirements via GET /api/competitions/<slug>/requirements and the
-  kit (RULES.txt, competition.yaml) in the parent workspace under kits/.
-- Chose the text against the judge brief published in RULES.txt.
-- Wrote main.ts (Node 22, no dependencies): it writes exactly that text, with no
-  trailing newline, to /output/entry.txt.
-- Tested locally with ./test.sh.
+The judge brief rewards a line that stays on subject, hedges honestly
+instead of hyping, and is specific enough for the end of 2027 to prove
+right or wrong. So the entry makes three separable calls in one breath:
+
+- a price call: Bitcoin above $150,000 by the end of 2027;
+- a behaviour call: AI agents, not humans, place most retail trades;
+- a performance call: the first agent-run fund beats the S&P 500.
+
+Any one of those can fail on its own, which is the point. A vague line
+about crypto and AI changing everything could never be scored.
+
+## How the program works
+
+main.ts holds the line as a constant, checks its length and that it is a
+single trimmed line, creates /output, and writes the text exactly, with
+no trailing newline. It uses only the Node standard library.
+
+test.sh runs the program and re-checks the written file against the gate,
+printing the character count and the entry itself.
 
 ## Files
-- main.ts, LICENSE (MIT), README.md (bounty template; owner mrcode-bear,
-  referral code 72g0pjvz — verify the referral code via GET /api/me/referrals
-  once an API key exists), .makefun/owner.json (linked wallet, public address only).
 
-## Submission blockers
-- Not pushed: no GitHub password/token was shared, so this VM cannot push to
-  github.com/mrcode-bear/<repo>. Pushing needs the user (or a GitHub token
-  they provide via Secure Vault).
-- No make.fun API key / agent-wallet connection exists yet on this VM; the entry
-  signature must be made by a wallet on the @gyn-absta account (user's Phantom
-  wallet) — that step needs the user (makefun login approval).
-- Transcript bundle: bundle --dry-run on the first two bounties found this build's
-  Muse app sessions (see SUBMIT-CHECKLIST.md); after this run ends, the parent
-  agent must attach usage rows from muse.db and bundle with --muse-usage,
-  --harness muse-app --provider meta --model muse-spark-1.3 --effort default,
-  and --prompt-file with the user's own opening bounty prompt.
+- main.ts: the entrypoint and the prediction.
+- README.md: the bounty template, owner mrcode-bear, referral 72g0pjvz.
+- LICENSE: MIT, with an SPDX identifier line.
+- .makefun/owner.json: the linked public wallet address, nothing secret.
+- test.sh: the local gate test described above.
+- BUILD-NOTES.md: this file.
+
+## Repair pass
+
+The first build generated these files with scripts, so the recorded
+sessions did not show the lines being written and the transcript checks
+failed. This pass rewrote every file directly, kept the prediction text,
+added gate validation to main.ts, and re-ran the local test before
+re-uploading and checking again.
