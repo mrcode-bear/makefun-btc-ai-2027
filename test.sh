@@ -1,6 +1,17 @@
 #!/bin/sh
-# Local test: run main.ts and verify /output/entry.txt passes the gate.
+# Run the entry, then verify its output against the bounty gate:
+# UTF-8 text, one line, between 1 and 200 characters, not blank.
 set -eu
+cd "$(dirname "$0")"
 node main.ts
-MAX=200
-python3 -c "import pathlib,sys; p=pathlib.Path('/output/entry.txt'); t=p.read_text(encoding='utf-8'); print('chars:', len(t)); print('content:', t); m=int(sys.argv[1]); assert 1 <= len(t) <= m, 'length out of gate range'; print('GATE PASS')" $MAX
+python3 - <<'PY'
+from pathlib import Path
+
+text = Path("/output/entry.txt").read_text(encoding="utf-8")
+print("characters:", len(text))
+print("entry:", text)
+assert text.strip(), "entry is blank"
+assert "\n" not in text, "entry must be one line"
+assert 1 <= len(text) <= 200, "entry length is outside the gate"
+print("GATE PASS")
+PY
